@@ -1,4 +1,5 @@
 """Map titles with the existing MangaDB matching rules and durable provider caches."""
+import re
 from pathlib import Path
 
 from .matching import COUNTRY_FORMAT, LANGUAGE_FORMAT, Enrichment, external_ids, normal, urls_in
@@ -20,6 +21,9 @@ def title_input(catalog, detail):
             identifier = str(source_links.get(key) or "")
             if identifier.isascii() and identifier.isdecimal():
                 links.setdefault(provider, identifier)
+        dex = str(source_links.get("mangadex") or "")
+        if re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", dex, re.I):
+            links.setdefault("mangadex", dex.lower())
     language = str(details.get("originalLanguage") or "").lower().split("-")[0]
     regional_type = LANGUAGE_FORMAT.get(language)
     country = metadata.get("countryOfOrigin")

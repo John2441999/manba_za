@@ -15,6 +15,9 @@ class MemoryStorage:
     def put(self, name, key, value):
         self.data.setdefault(name, {})[key] = {**value, "_key": key}
 
+    def get(self, name, key):
+        return self.data.get(name, {}).get(key, {})
+
     def batch(self, name, rows):
         for row in rows:
             self.put(name, row["_key"], row)

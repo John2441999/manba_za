@@ -42,7 +42,7 @@ The importer prompts for the Scrapy Cloud API key in the terminal and does not s
 
 ## Storage and export
 
-Regular (non-expiring cache type) Zyte Collections store the accumulated database. The crawler uses the job's built-in project credentials. There is no API key to configure in the deployed spider. Job Items contain compact progress records and probe results. Full data can be retrieved via the [Collections API](https://docs.zyte.com/scrapy-cloud/reference/http/collections.html).
+Regular Zyte Collections (store type `s`) store the accumulated database. The crawler uses the job's built-in project credentials. There is no API key to configure in the deployed spider. Job Items contain compact progress records and probe results. Full data can be retrieved via the [Collections API](https://docs.zyte.com/scrapy-cloud/reference/http/collections.html).
 
 | Collection | Key |
 | --- | --- |

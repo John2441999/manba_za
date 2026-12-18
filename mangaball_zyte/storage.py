@@ -38,3 +38,10 @@ class Storage:
             return self.collection(name).list(**params)
         except (KeyError, NotFound):
             return []
+
+    def existing_keys(self, name, keys):
+        found = set()
+        collection = self.collection(name)
+        for offset in range(0, len(keys), 100):
+            found.update(row["_key"] for row in collection.list(key=keys[offset:offset + 100], meta=["_key"], nodata=True))
+        return found

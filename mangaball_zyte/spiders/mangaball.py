@@ -262,8 +262,9 @@ class MangaBallSpider(scrapy.Spider):
                 for identifier, chapter in result.pop("chapters").items():
                     chapters.append({"_key": f"{item['id']}:{identifier}", "id": identifier,
                                      "title_id": item["id"], "url": chapter["url"], "details": chapter["details"], "sources": chapter["sources"]})
-                # Catalog and chapter listing are the authoritative sources for release metadata.
                 self.store.batch("html_chapters", chapters)
+                existing = self.store.existing_keys("chapters", [chapter["_key"] for chapter in chapters])
+                self.store.batch("chapters", [chapter for chapter in chapters if chapter["_key"] not in existing])
                 result.setdefault("status", "available")
             elif self.stage == "chapters":
                 rows = self.api_data(response)
@@ -278,6 +279,8 @@ class MangaBallSpider(scrapy.Spider):
                 details = self.api_data(response)["chapter"]
                 record = {"chapters": {}}
                 chapter = chapter_entry(record, item["id"], item["url"])
+                chapter["sources"] = list(dict.fromkeys(item.get("sources", []) +
+                                                        self.store.get("html_chapters", key).get("sources", [])))
                 apply_chapter_details(record, item["title_id"], item["id"], chapter, details)
                 result = {"id": item["id"], "title_id": item["title_id"], **chapter}
         except (ValueError, KeyError, RuntimeError, TypeError) as error:
