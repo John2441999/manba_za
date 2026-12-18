@@ -1,0 +1,4 @@
+stacks:
+  default: scrapy:2.18-20261026
+requirements:
+  file: requirements.txt
